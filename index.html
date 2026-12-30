@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deadblood: Free Zombie Shooter for Mac</title>
+<meta name="description" content="Deadblood is a free first-person zombie shooter for Mac. Endless waves, three guns, ray-traced rain and fog. Works offline, with no ads and no account.">
+<link rel="canonical" href="https://disolaterx.github.io/deadblood/">
+<meta name="theme-color" content="#0b0a0d">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deadblood: Free Zombie Shooter for Mac">
+<meta property="og:description" content="Rain, fog, wet streets and wave after wave of the dead. Free for Mac.">
+<meta property="og:url" content="https://disolaterx.github.io/deadblood/">
+<meta property="og:image" content="https://disolaterx.github.io/deadblood/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.png">
+<link rel="apple-touch-icon" href="media/icon.png">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hero.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Deadblood","url":"https://disolaterx.github.io/deadblood/","image":"https://disolaterx.github.io/deadblood/media/share.jpg","description":"A free first-person zombie shooter for Mac with endless waves and ray-traced light.","genre":["First-person shooter","Survival horror"],"gamePlatform":"macOS","operatingSystem":"macOS 26 or newer","applicationCategory":"GameApplication","playMode":"SinglePlayer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="nav">
+  <a class="mark" href="#top">Deadblood</a>
+  <nav aria-label="Main">
+    <a href="#weapons">Weapons</a>
+    <a href="#zombies">Zombies</a>
+    <a href="#graphics">Graphics</a>
+    <a href="#play">Gameplay</a>
+  </nav>
+  <a class="btn small" href="#download">Download for Mac</a>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="stage">
+    <img class="poster" src="media/hero.webp" width="1600" height="1000" alt="A crowd of zombies walking down a wet street at night">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <h1><span>Dead</span><span>blood</span></h1>
+  </div>
+  <div class="pitch">
+    <p>Rain, fog, wet streets and wave after wave of the dead. A free zombie shooter for Mac.</p>
+    <div class="row"><a class="btn" href="#download">Download for Mac</a><a class="btn ghost" href="#play">Watch it play</a></div>
+  </div>
+</section>
+
+<section class="flight" id="flight" aria-label="A flight through the town">
+  <div class="pin">
+    <canvas data-seq="fly" width="1440" height="900" role="img" aria-label="The camera drops from the rooftops to street level and ends face to face with a zombie"></canvas>
+    <p class="line l1">The town is gone.</p>
+    <p class="line l2">The town is still walking.</p>
+    <p class="line l3">Every wave brings more.</p>
+    <p class="line l4">Don&rsquo;t let them close.</p>
+  </div>
+</section>
+
+<section class="guns" id="weapons">
+  <div class="pin">
+    <h2>Three ways to say no.</h2>
+    <canvas data-seq="guns" width="1400" height="640" role="img" aria-label="The pistol, shotgun and rifle turning in the light"></canvas>
+    <div class="gun g0"><h3>Pistol</h3><p>15 rounds and endless spare ammo. It is all you have in wave 1.</p></div>
+    <div class="gun g1"><h3>Shotgun</h3><p>7 shells, 9 pellets in each. Yours from wave 2, when they learn to run.</p></div>
+    <div class="gun g2"><h3>Rifle</h3><p>30 rounds, fully automatic. Yours from wave 3. You will need it.</p></div>
+  </div>
+</section>
+
+<section class="dead" id="zombies">
+  <h2>Four kinds of dead.</h2>
+  <div class="cast">
+    <button class="z on" type="button" aria-pressed="true"><video muted loop playsinline preload="none" poster="media/z0.webp" data-src="media/z0.mp4"></video><span><b>The slow one</b><i>Easy to hit. Never comes alone.</i></span></button>
+    <button class="z" type="button" aria-pressed="false"><video muted loop playsinline preload="none" poster="media/z1.webp" data-src="media/z1.mp4"></video><span><b>The runner</b><i>Shows up at wave 2, almost three times as fast.</i></span></button>
+    <button class="z" type="button" aria-pressed="false"><video muted loop playsinline preload="none" poster="media/z2.webp" data-src="media/z2.mp4"></video><span><b>The big one</b><i>From wave 3. Takes four times the damage before it drops.</i></span></button>
+    <button class="z" type="button" aria-pressed="false"><video muted loop playsinline preload="none" poster="media/z3.webp" data-src="media/z3.mp4"></video><span><b>The steady one</b><i>Not fast, not slow. Always closer than you thought.</i></span></button>
+  </div>
+</section>
+
+<section class="look" id="graphics">
+  <div class="compare" style="--x:50%">
+    <img src="media/ultra.webp" width="1920" height="1200" loading="lazy" alt="A street in Deadblood on Ultra graphics, with sharp reflections in the puddles">
+    <img class="low" src="media/low.webp" width="1920" height="1200" loading="lazy" alt="The same street on Low graphics">
+    <span class="bar" aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare Low and Ultra graphics">
+  </div>
+  <div class="cap"><span>Low</span><span>Ultra</span></div>
+  <h2>Light that behaves like light.</h2>
+  <p>Shadows and puddle reflections are ray traced on every setting. Pick Low for speed or Ultra for looks.</p>
+</section>
+
+<section class="play" id="play">
+  <div class="frame"><video muted loop playsinline controls preload="none" poster="media/play.webp" data-src="media/play.mp4" aria-label="Gameplay from Deadblood"></video></div>
+  <h2>This is the real game.</h2>
+  <p>One take from wave 5 on Ultra, with the game&rsquo;s own autopilot at the controls. You will do better.</p>
+</section>
+
+<section class="get" id="download">
+  <img class="yard" src="media/yard.webp" width="1920" height="1200" loading="lazy" alt="">
+  <div class="inner">
+    <h2>Survive the night.</h2>
+    <p>Free. No ads, no account, no internet needed.</p>
+    <a class="btn" href="https://github.com/disolaterX/deadblood/releases/latest/download/Deadblood-mac.zip">Download for Mac</a>
+    <div class="need">
+      <div><h3>You need</h3><p>macOS 26 or newer, and a Mac with an M3 chip or newer. The download is 88 MB.</p></div>
+      <div><h3>First launch</h3><p>macOS will block it once. Open System Settings, then Privacy &amp; Security, and click Open Anyway.</p></div>
+      <div><h3>Controls</h3>
+        <dl><div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd></div><div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div><div><dt><kbd>R</kbd></dt><dd>Reload</dd></div><div><dt><kbd>G</kbd></dt><dd>Grenade</dd></div><div><dt><kbd>F</kbd></dt><dd>Torch</dd></div><div><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Weapons</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Deadblood has strong violence, blood and frightening scenes. It is not for children.</p>
+  <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</footer>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

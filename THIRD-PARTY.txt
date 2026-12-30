@@ -23,3 +23,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Surface textures: Poly Haven (https://polyhaven.com), CC0.
+
+Website: animation by GSAP (https://gsap.com), used under its standard licence: https://gsap.com/standard-license.
+Website font: Archivo, SIL Open Font License 1.1, see font/OFL.txt.
