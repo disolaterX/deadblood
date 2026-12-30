@@ -4,7 +4,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const phone = matchMedia('(max-width: 860px)').matches
 const near = (el, fn, margin = '100%') => new IntersectionObserver((e, o) => e.some(x => x.isIntersecting) && (o.disconnect(), fn()), { rootMargin: margin }).observe(el)
 const seen = (el, fn, threshold = 0) => new IntersectionObserver(e => fn(e.at(-1).isIntersecting), { threshold }).observe(el)
-const run = v => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}) }
+const load = v => { if (!v.src) v.src = v.dataset.src }
+const run = v => { load(v); v.play().catch(() => {}) }
 
 function sequence(canvas, count, draw) {
   const name = canvas.dataset.seq + (phone && canvas.dataset.seq === 'fly' ? '-s' : '')
@@ -152,5 +153,5 @@ if (!still) ScrollTrigger.create({ trigger: box, start: 'top 55%', once: true, o
 const film = $('.frame video')
 let mine = false
 film.addEventListener('pause', () => { if (film.dataset.auto !== '1') mine = true })
-near(film, () => { film.src = film.dataset.src; film.preload = 'metadata' })
+near(film, () => { load(film); film.preload = 'metadata' })
 if (!still) seen(film, v => { if (mine) return; if (v) { film.dataset.auto = ''; run(film) } else { film.dataset.auto = '1'; film.pause() } }, .45)
